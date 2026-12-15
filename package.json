@@ -1,0 +1,14 @@
+{
+  "name": "@yuai-design/target-web",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser DOM output port driver, hydration kernel, and web.port.json manifest for Yuai",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./dom": "./src/dom.mjs",
+    "./port": "./web.port.json"
+  },
+  "scripts": {
+    "build:wasm": "wasm-pack build ../yuai --target web --out-dir ../yuai-target-web/wasm --no-default-features --features wasm"
+  }
+}

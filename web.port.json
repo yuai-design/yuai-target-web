@@ -1,0 +1,23 @@
+{
+  "name": "web",
+  "form": "desktop",
+  "capabilities": ["hover", "pointer", "rich_layout"],
+  "primitives": [
+    "Box", "Column", "Row", "Spacer", "Heading", "Text", "Span", "Code",
+    "Link", "Button", "Input", "Select", "Option", "Checkbox", "Toggle",
+    "Form", "List", "Item", "Layer", "Host", "ScrollView", "VirtualList"
+  ],
+  "widgets": [],
+  "styles": [
+    "padding", "margin", "gap", "border", "corner-radius", "border-radius",
+    "color", "background", "font-family", "font-weight", "font-size", "line-height",
+    "text-align", "text-decoration", "white-space", "text-overflow",
+    "display", "flex-direction", "flex-grow", "flex-shrink", "flex-basis",
+    "align-items", "justify-content", "overflow", "width", "height",
+    "min-width", "min-height", "max-width", "max-height",
+    "box-shadow", "backdrop-filter", "cursor", "transition",
+    "grid-template-columns", "z-index", "opacity", "outline"
+  ],
+  "events": ["click", "input", "change", "submit", "focus", "blur", "key", "keydown", "hover"],
+  "normalizes": {}
+}
