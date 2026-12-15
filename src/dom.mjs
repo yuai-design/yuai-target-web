@@ -45,17 +45,29 @@ function cssVarSlug(k) {
 
 function mapHtmlAttr(k) {
   switch (k) {
+    case "yuai:role":
     case "a11y-role": return "role";
+    case "yuai:label":
     case "a11y-label": return "aria-label";
+    case "yuai:hint":
     case "a11y-hint": return "aria-description";
+    case "yuai:live":
     case "a11y-live": return "aria-live";
+    case "yuai:expanded": return "aria-expanded";
+    case "yuai:selected": return "aria-selected";
+    case "yuai:disabled": return "aria-disabled";
+    case "yuai:test-id": return "data-testid";
+    case "yuai:tooltip":
     case "tooltip": return "title";
+    case "yuai:autofocus": return "autofocus";
+    case "yuai:focus-trap": return "data-yuai-focus-trap";
     case "tooltip-title": return "data-tooltip-title";
     default: return k;
   }
 }
 
 function setDomAttr(el, name, value) {
+  if (name === "yuai:key") return;
   if (el.hasAttribute("data-y-layer") && (name === "x" || name === "y")) {
     el.style[name === "x" ? "left" : "top"] = `${value}px`;
     return;
@@ -108,7 +120,8 @@ export function createDomNode(node) {
     span.textContent = node.text;
     return span;
   }
-  const [htmlTag, defaultStyle] = PRIMITIVE_TAG_MAP[node.tag] || [node.tag, null];
+  const rawTag = node.tag.startsWith("web::") ? node.tag.slice(5) : node.tag;
+  const [htmlTag, defaultStyle] = PRIMITIVE_TAG_MAP[rawTag] || [rawTag, null];
   const el = document.createElement(htmlTag);
   el.setAttribute("data-y", String(node.id));
   if (node.events && node.events.length > 0) {

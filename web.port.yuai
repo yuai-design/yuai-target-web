@@ -1,0 +1,1260 @@
+// Authentic HTML5 & CSS platform manifest for Yuai's Web output target (`web`).
+// Exposes real lowercase HTML5 elements directly under `web::*` with per-element
+// CSS style groups, typed CSS value schemas, HTML5 attributes, DOM events, and
+// portable `module std` adapters.
+
+port web {
+  form: desktop
+  capabilities: [hover, pointer, rich_layout, css_custom_properties, animations, custom_elements]
+  protocols: [a11y, tooltip, focus, shortcuts]
+
+  // ---------------------------------------------------------------------------
+  // Global HTML5 Attributes & DOM Events
+  // ---------------------------------------------------------------------------
+
+  global property id: String = null
+  global property class: String = null
+  global property title: String = null
+  global property tabindex: Int = null
+  global property hidden: Bool = false
+  global property dir: String = null
+  global property lang: String = null
+  global property role: String = null
+  global property draggable: Bool = false
+  global property contenteditable: String = null
+  global property spellcheck: Bool = null
+  global property popover: String = null
+  global property inert: Bool = false
+
+  global event click()
+  global event dblclick()
+  global event contextmenu()
+  global event focus()
+  global event blur()
+  global event keydown(key: String)
+  global event keyup(key: String)
+  global event key(key: String)
+  global event hover(hovered: Bool)
+  global event pointerdown()
+  global event pointerup()
+  global event pointermove()
+  global event pointerenter()
+  global event pointerleave()
+  global event scroll()
+  global event wheel()
+
+  provides events {
+    click, dblclick, contextmenu, focus, blur, keydown, keyup, key, hover,
+    pointerdown, pointerup, pointermove, pointerenter, pointerleave, scroll, wheel,
+    input, change, submit, reset, formdata, select, invalid,
+    load, error, close, cancel, toggle,
+    play, pause, ended, timeupdate, volumechange, loadedmetadata, loadeddata,
+    canplay, waiting, seeking, seeked, cuechange
+  }
+
+  // ---------------------------------------------------------------------------
+  // CSS Value Types
+  // ---------------------------------------------------------------------------
+
+  style_type Length = dimension(px, rem, em, %, vw, vh, dvw, dvh, svw, svh, lvw, lvh, vmin, vmax, ch, ex, fr)
+  style_type BorderStyle = solid | dashed | dotted | double | groove | ridge | inset | outset | none | hidden
+  style_type Overflow = visible | hidden | clip | scroll | auto
+  style_type TextAlign = left | right | center | justify | start | end
+  style_type Cursor = auto | default | pointer | text | move | not-allowed | grab | grabbing | col-resize | row-resize | crosshair | wait | progress | help | zoom-in | zoom-out | none
+  style_type Display = block | inline | inline-block | flex | inline-flex | grid | inline-grid | table | inline-table | table-row | table-cell | table-row-group | table-header-group | table-footer-group | table-column | table-column-group | table-caption | list-item | contents | flow-root | none
+  style_type BlendMode = normal | multiply | screen | overlay | darken | lighten | color-dodge | color-burn | hard-light | soft-light | difference | exclusion | hue | saturation | color | luminosity
+
+  // ---------------------------------------------------------------------------
+  // Composable CSS Style Groups
+  // ---------------------------------------------------------------------------
+
+  style_group box_model {
+    display: Display;
+    box-sizing: content-box | border-box;
+    padding: Length;
+    padding-top: Length;
+    padding-right: Length;
+    padding-bottom: Length;
+    padding-left: Length;
+    padding-inline: Length;
+    padding-inline-start: Length;
+    padding-inline-end: Length;
+    padding-block: Length;
+    padding-block-start: Length;
+    padding-block-end: Length;
+    margin: Length;
+    margin-top: Length;
+    margin-right: Length;
+    margin-bottom: Length;
+    margin-left: Length;
+    margin-inline: Length;
+    margin-inline-start: Length;
+    margin-inline-end: Length;
+    margin-block: Length;
+    margin-block-start: Length;
+    margin-block-end: Length;
+    width: Length;
+    height: Length;
+    min-width: Length;
+    min-height: Length;
+    max-width: Length;
+    max-height: Length;
+    inline-size: Length;
+    block-size: Length;
+    min-inline-size: Length;
+    min-block-size: Length;
+    max-inline-size: Length;
+    max-block-size: Length;
+    aspect-ratio: any;
+    overflow: Overflow;
+    overflow-x: Overflow;
+    overflow-y: Overflow;
+    overflow-clip-margin: Length;
+    overscroll-behavior: auto | contain | none;
+    overscroll-behavior-x: auto | contain | none;
+    overscroll-behavior-y: auto | contain | none;
+    scroll-behavior: auto | smooth;
+    scroll-snap-type: any;
+    scroll-snap-align: none | start | end | center;
+    scroll-snap-stop: normal | always;
+    scroll-margin: Length;
+    scroll-margin-top: Length;
+    scroll-margin-right: Length;
+    scroll-margin-bottom: Length;
+    scroll-margin-left: Length;
+    scroll-padding: Length;
+    scroll-padding-top: Length;
+    scroll-padding-right: Length;
+    scroll-padding-bottom: Length;
+    scroll-padding-left: Length;
+    scrollbar-width: auto | thin | none;
+    scrollbar-color: any;
+    scrollbar-gutter: auto | stable;
+    contain: any;
+    content-visibility: visible | auto | hidden;
+    container: any;
+    container-type: normal | size | inline-size;
+    container-name: string;
+    vertical-align: any;
+    columns: any;
+    column-count: any;
+    column-width: Length;
+    column-rule: any;
+    break-inside: auto | avoid | avoid-page | avoid-column;
+    break-before: auto | avoid | always | all | page | column;
+    break-after: auto | avoid | always | all | page | column;
+    all: initial | inherit | unset | revert | revert-layer;
+    content: any;
+  }
+
+  style_group flex_container {
+    flex-direction: row | row-reverse | column | column-reverse;
+    flex-wrap: nowrap | wrap | wrap-reverse;
+    flex-flow: any;
+    align-items: stretch | flex-start | flex-end | start | end | center | baseline | normal;
+    align-content: stretch | flex-start | flex-end | start | end | center | space-between | space-around | space-evenly | normal;
+    justify-content: flex-start | flex-end | start | end | center | space-between | space-around | space-evenly | stretch | normal;
+    justify-items: stretch | start | end | center | baseline | normal;
+    place-items: any;
+    place-content: any;
+    gap: Length;
+    row-gap: Length;
+    column-gap: Length;
+  }
+
+  style_group grid_container {
+    grid: any;
+    grid-template: any;
+    grid-template-columns: any;
+    grid-template-rows: any;
+    grid-template-areas: any;
+    grid-auto-columns: any;
+    grid-auto-rows: any;
+    grid-auto-flow: row | column | dense | "row dense" | "column dense";
+  }
+
+  style_group flex_item {
+    flex: any;
+    flex-grow: number(0..);
+    flex-shrink: number(0..);
+    flex-basis: Length;
+    order: number;
+    align-self: auto | stretch | flex-start | flex-end | start | end | center | baseline;
+    justify-self: auto | stretch | start | end | center | baseline;
+    place-self: any;
+    grid-column: any;
+    grid-column-start: any;
+    grid-column-end: any;
+    grid-row: any;
+    grid-row-start: any;
+    grid-row-end: any;
+    grid-area: any;
+  }
+
+  style_group typography {
+    color: color;
+    font: any;
+    font-family: string;
+    font-size: Length;
+    font-weight: any;
+    font-style: normal | italic | oblique;
+    font-variant: any;
+    font-variant-numeric: any;
+    font-stretch: any;
+    font-feature-settings: string;
+    font-variation-settings: string;
+    font-optical-sizing: auto | none;
+    line-height: any;
+    letter-spacing: Length;
+    word-spacing: Length;
+    text-align: TextAlign;
+    text-decoration: any;
+    text-decoration-line: none | underline | overline | line-through;
+    text-decoration-color: color;
+    text-decoration-style: solid | double | dotted | dashed | wavy;
+    text-decoration-thickness: Length;
+    text-underline-offset: Length;
+    text-transform: none | capitalize | uppercase | lowercase | full-width;
+    text-indent: Length;
+    text-overflow: clip | ellipsis;
+    text-shadow: any;
+    text-wrap: wrap | nowrap | balance | pretty | stable;
+    text-rendering: auto | optimizeSpeed | optimizeLegibility | geometricPrecision;
+    white-space: normal | nowrap | pre | pre-wrap | pre-line | break-spaces;
+    word-break: normal | break-all | keep-all | break-word;
+    overflow-wrap: normal | break-word | anywhere;
+    word-wrap: normal | break-word;
+    hyphens: none | manual | auto;
+    tab-size: any;
+    line-clamp: number(1..);
+    direction: ltr | rtl;
+    unicode-bidi: normal | embed | isolate | bidi-override | isolate-override | plaintext;
+    writing-mode: horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr;
+  }
+
+  style_group visual {
+    background: any;
+    background-color: color;
+    background-image: any;
+    background-position: any;
+    background-position-x: any;
+    background-position-y: any;
+    background-size: any;
+    background-repeat: repeat | repeat-x | repeat-y | no-repeat | space | round;
+    background-attachment: scroll | fixed | local;
+    background-origin: border-box | padding-box | content-box;
+    background-clip: border-box | padding-box | content-box | text;
+    background-blend-mode: BlendMode;
+    border: any;
+    border-width: Length;
+    border-style: BorderStyle;
+    border-color: color;
+    border-top: any;
+    border-right: any;
+    border-bottom: any;
+    border-left: any;
+    border-inline: any;
+    border-inline-start: any;
+    border-inline-end: any;
+    border-block: any;
+    border-block-start: any;
+    border-block-end: any;
+    border-top-width: Length;
+    border-right-width: Length;
+    border-bottom-width: Length;
+    border-left-width: Length;
+    border-top-style: BorderStyle;
+    border-right-style: BorderStyle;
+    border-bottom-style: BorderStyle;
+    border-left-style: BorderStyle;
+    border-top-color: color;
+    border-right-color: color;
+    border-bottom-color: color;
+    border-left-color: color;
+    border-radius: Length;
+    corner-radius: Length;
+    border-top-left-radius: Length;
+    border-top-right-radius: Length;
+    border-bottom-right-radius: Length;
+    border-bottom-left-radius: Length;
+    border-start-start-radius: Length;
+    border-start-end-radius: Length;
+    border-end-start-radius: Length;
+    border-end-end-radius: Length;
+    border-image: any;
+    outline: any;
+    outline-width: Length;
+    outline-style: BorderStyle;
+    outline-color: color;
+    outline-offset: Length;
+    opacity: number(0..1);
+    visibility: visible | hidden | collapse;
+    box-shadow: any;
+    filter: any;
+    backdrop-filter: any;
+    mix-blend-mode: BlendMode;
+    clip-path: any;
+    mask: any;
+    mask-image: any;
+    mask-size: any;
+    mask-position: any;
+    mask-repeat: any;
+    color-scheme: any;
+    transform: any;
+    transform-origin: any;
+    transform-style: flat | preserve-3d;
+    perspective: Length;
+    perspective-origin: any;
+    backface-visibility: visible | hidden;
+    translate: any;
+    rotate: any;
+    scale: any;
+    will-change: any;
+    transition: any;
+    transition-property: any;
+    transition-duration: any;
+    transition-timing-function: any;
+    transition-delay: any;
+    transition-behavior: normal | allow-discrete;
+    animation: any;
+    animation-name: any;
+    animation-duration: any;
+    animation-timing-function: any;
+    animation-delay: any;
+    animation-iteration-count: any;
+    animation-direction: any;
+    animation-fill-mode: any;
+    animation-play-state: any;
+  }
+
+  style_group positioning {
+    position: static | relative | absolute | fixed | sticky;
+    top: Length;
+    right: Length;
+    bottom: Length;
+    left: Length;
+    inset: Length;
+    inset-inline: Length;
+    inset-inline-start: Length;
+    inset-inline-end: Length;
+    inset-block: Length;
+    inset-block-start: Length;
+    inset-block-end: Length;
+    z-index: any;
+    isolation: auto | isolate;
+    float: none | left | right | inline-start | inline-end;
+    clear: none | left | right | both | inline-start | inline-end;
+  }
+
+  style_group interactive {
+    cursor: Cursor;
+    pointer-events: auto | none;
+    user-select: auto | none | text | all | contain;
+    touch-action: auto | none | pan-x | pan-y | manipulation | pinch-zoom;
+    appearance: none | auto | menulist-button | textfield;
+    accent-color: color;
+    caret-color: color;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Core Structural, Text & Interactive HTML5 Elements
+  // ---------------------------------------------------------------------------
+
+  provides component div {
+    doc: "Generic HTML5 <div> flow container."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component span {
+    doc: "Generic HTML5 <span> inline phrasing container."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component p {
+    doc: "HTML5 <p> paragraph block."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component h1 {
+    doc: "HTML5 <h1> level-1 section heading."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component h2 {
+    doc: "HTML5 <h2> level-2 section heading."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component h3 {
+    doc: "HTML5 <h3> level-3 section heading."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component h4 {
+    doc: "HTML5 <h4> level-4 section heading."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component h5 {
+    doc: "HTML5 <h5> level-5 section heading."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component h6 {
+    doc: "HTML5 <h6> level-6 section heading."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component a {
+    doc: "HTML5 <a> hyperlink anchor element."
+    styles: [box_model, flex_container, flex_item, typography, visual, positioning, interactive]
+    property href: String = null
+    property target: String = null
+    property rel: String = null
+    property download: String = null
+    property hreflang: String = null
+    property type: String = null
+    property referrerpolicy: String = null
+    slot default
+  }
+
+  provides component button {
+    doc: "HTML5 <button> interactive button control."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    property type: String = "button"
+    property disabled: Bool = false
+    property name: String = null
+    property value: String = null
+    property autofocus: Bool = false
+    property form: String = null
+    property formaction: String = null
+    property formmethod: String = null
+    property formnovalidate: Bool = false
+    property formtarget: String = null
+    property popovertarget: String = null
+    property popovertargetaction: String = null
+    slot default
+  }
+
+  // ---------------------------------------------------------------------------
+  // Media, Graphics & Embedded Content Elements
+  // ---------------------------------------------------------------------------
+
+  provides component img {
+    doc: "HTML5 <img> replaced image element."
+    styles: [box_model, flex_item, visual, positioning, interactive]
+    style object-fit: fill | contain | cover | none | scale-down;
+    style object-position: string;
+    property src: String
+    property alt: String = ""
+    property width: Int = null
+    property height: Int = null
+    property srcset: String = null
+    property sizes: String = null
+    property loading: String = "eager"
+    property decoding: String = "auto"
+    property fetchpriority: String = "auto"
+    property crossorigin: String = null
+    property referrerpolicy: String = null
+    property ismap: Bool = false
+    property usemap: String = null
+    event load()
+    event error()
+    slot none
+  }
+
+  provides component picture {
+    doc: "HTML5 <picture> responsive image container holding <source> and <img> children."
+    styles: [box_model, flex_item, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component source {
+    doc: "HTML5 <source> media resource specification for <picture>, <audio>, or <video>."
+    property src: String = null
+    property srcset: String = null
+    property sizes: String = null
+    property type: String = null
+    property media: String = null
+    property width: Int = null
+    property height: Int = null
+    slot none
+  }
+
+  provides component video {
+    doc: "HTML5 <video> media player element."
+    styles: [box_model, flex_item, visual, positioning, interactive]
+    style object-fit: fill | contain | cover | none | scale-down;
+    style object-position: string;
+    property src: String = null
+    property poster: String = null
+    property controls: Bool = false
+    property autoplay: Bool = false
+    property loop: Bool = false
+    property muted: Bool = false
+    property playsinline: Bool = false
+    property preload: String = "metadata"
+    property width: Int = null
+    property height: Int = null
+    property crossorigin: String = null
+    property disablepictureinpicture: Bool = false
+    property controlslist: String = null
+    event play()
+    event pause()
+    event ended()
+    event timeupdate()
+    event volumechange()
+    event loadedmetadata()
+    event loadeddata()
+    event canplay()
+    event waiting()
+    event seeking()
+    event seeked()
+    event error()
+    slot default
+  }
+
+  provides component audio {
+    doc: "HTML5 <audio> sound player element."
+    styles: [box_model, flex_item, visual, positioning, interactive]
+    property src: String = null
+    property controls: Bool = false
+    property autoplay: Bool = false
+    property loop: Bool = false
+    property muted: Bool = false
+    property preload: String = "metadata"
+    property crossorigin: String = null
+    property controlslist: String = null
+    event play()
+    event pause()
+    event ended()
+    event timeupdate()
+    event volumechange()
+    event loadedmetadata()
+    event loadeddata()
+    event canplay()
+    event waiting()
+    event seeking()
+    event seeked()
+    event error()
+    slot default
+  }
+
+  provides component track {
+    doc: "HTML5 <track> timed text track (subtitles, captions, chapters) for <video> or <audio>."
+    property src: String
+    property kind: String = "subtitles"
+    property srclang: String = null
+    property label: String = null
+    property default: Bool = false
+    event cuechange()
+    event load()
+    event error()
+    slot none
+  }
+
+  provides component canvas {
+    doc: "HTML5 <canvas> bitmap drawing surface for 2D, WebGL, and WebGPU rendering."
+    styles: [box_model, flex_item, visual, positioning, interactive]
+    style object-fit: fill | contain | cover | none | scale-down;
+    style object-position: string;
+    property width: Int = 300
+    property height: Int = 150
+    slot default
+  }
+
+  provides component svg {
+    doc: "Inline Scalable Vector Graphics <svg> viewport element."
+    styles: [box_model, flex_item, visual, positioning, interactive]
+    style fill: color;
+    style stroke: color;
+    style stroke-width: Length;
+    property viewBox: String = null
+    property width: String = null
+    property height: String = null
+    property preserveAspectRatio: String = "xMidYMid meet"
+    property xmlns: String = "http://www.w3.org/2000/svg"
+    property fill: String = null
+    property stroke: String = null
+    slot default
+  }
+
+  provides component iframe {
+    doc: "HTML5 <iframe> nested browsing context."
+    styles: [box_model, flex_item, visual, positioning, interactive]
+    style object-fit: fill | contain | cover | none | scale-down;
+    style object-position: string;
+    property src: String = null
+    property srcdoc: String = null
+    property name: String = null
+    property sandbox: String = null
+    property allow: String = null
+    property allowfullscreen: Bool = false
+    property loading: String = "eager"
+    property referrerpolicy: String = null
+    property width: String = null
+    property height: String = null
+    event load()
+    event error()
+    slot none
+  }
+
+  // ---------------------------------------------------------------------------
+  // Forms & Interactive Control Elements
+  // ---------------------------------------------------------------------------
+
+  provides component form {
+    doc: "HTML5 <form> submission container."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    property action: String = null
+    property method: String = "get"
+    property enctype: String = null
+    property name: String = null
+    property target: String = null
+    property autocomplete: String = null
+    property novalidate: Bool = false
+    property rel: String = null
+    event submit()
+    event reset()
+    event formdata()
+    slot default
+  }
+
+  provides component input {
+    doc: "HTML5 <input> interactive form control (text, checkbox, radio, range, date, color, file, search, etc.)."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    property type: String = "text"
+    property value: String = ""
+    property name: String = null
+    property placeholder: String = null
+    property checked: Bool = false
+    property disabled: Bool = false
+    property readonly: Bool = false
+    property required: Bool = false
+    property autofocus: Bool = false
+    property autocomplete: String = null
+    property min: String = null
+    property max: String = null
+    property step: String = null
+    property minlength: Int = null
+    property maxlength: Int = null
+    property pattern: String = null
+    property multiple: Bool = false
+    property accept: String = null
+    property capture: String = null
+    property list: String = null
+    property size: Int = null
+    property inputmode: String = null
+    property enterkeyhint: String = null
+    property form: String = null
+    property alt: String = null
+    property src: String = null
+    event input(value: String)
+    event change(value: Any)
+    event select()
+    event invalid()
+    slot none
+  }
+
+  provides component textarea {
+    doc: "HTML5 <textarea> multi-line plain-text editing control."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    style resize: none | both | horizontal | vertical | block | inline;
+    property value: String = ""
+    property name: String = null
+    property placeholder: String = null
+    property rows: Int = null
+    property cols: Int = null
+    property minlength: Int = null
+    property maxlength: Int = null
+    property wrap: String = "soft"
+    property disabled: Bool = false
+    property readonly: Bool = false
+    property required: Bool = false
+    property autofocus: Bool = false
+    property autocomplete: String = null
+    property form: String = null
+    event input(value: String)
+    event change(value: String)
+    event select()
+    event invalid()
+    slot default
+  }
+
+  provides component select {
+    doc: "HTML5 <select> drop-down or multi-select option menu."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    property name: String = null
+    property value: String = null
+    property multiple: Bool = false
+    property size: Int = null
+    property disabled: Bool = false
+    property required: Bool = false
+    property autofocus: Bool = false
+    property autocomplete: String = null
+    property form: String = null
+    event change(value: String)
+    event input(value: String)
+    event invalid()
+    slot default
+  }
+
+  provides component option {
+    doc: "HTML5 <option> selectable item inside <select>, <optgroup>, or <datalist>."
+    styles: [box_model, typography, visual, interactive]
+    property value: String = null
+    property label: String = null
+    property selected: Bool = false
+    property disabled: Bool = false
+    slot default
+  }
+
+  provides component optgroup {
+    doc: "HTML5 <optgroup> labeled grouping of <option> elements inside <select>."
+    styles: [typography, visual]
+    property label: String
+    property disabled: Bool = false
+    slot default
+  }
+
+  provides component label {
+    doc: "HTML5 <label> caption associated with a form control."
+    styles: [box_model, flex_container, flex_item, typography, visual, positioning, interactive]
+    property for: String = null
+    property form: String = null
+    slot default
+  }
+
+  provides component fieldset {
+    doc: "HTML5 <fieldset> grouping related form controls with optional collective disablement."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    property name: String = null
+    property disabled: Bool = false
+    property form: String = null
+    slot default
+  }
+
+  provides component legend {
+    doc: "HTML5 <legend> caption for a parent <fieldset>."
+    styles: [box_model, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component datalist {
+    doc: "HTML5 <datalist> set of predefined <option> suggestions linked to an <input> via list/id."
+    slot default
+  }
+
+  provides component output {
+    doc: "HTML5 <output> live container for calculation or user-action results."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    property name: String = null
+    property for: String = null
+    property form: String = null
+    slot default
+  }
+
+  provides component progress {
+    doc: "HTML5 <progress> task completion indicator."
+    styles: [box_model, flex_item, visual, positioning, interactive]
+    property value: Float = null
+    property max: Float = 1.0
+    slot default
+  }
+
+  provides component meter {
+    doc: "HTML5 <meter> scalar gauge within a known range."
+    styles: [box_model, flex_item, visual, positioning, interactive]
+    property value: Float
+    property min: Float = 0.0
+    property max: Float = 1.0
+    property low: Float = null
+    property high: Float = null
+    property optimum: Float = null
+    property form: String = null
+    slot default
+  }
+
+  // ---------------------------------------------------------------------------
+  // List Elements
+  // ---------------------------------------------------------------------------
+
+  provides component ul {
+    doc: "HTML5 <ul> unordered list."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    style list-style: any;
+    style list-style-type: any;
+    style list-style-position: inside | outside;
+    style list-style-image: any;
+    slot default
+  }
+
+  provides component ol {
+    doc: "HTML5 <ol> ordered list."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    style list-style: any;
+    style list-style-type: any;
+    style list-style-position: inside | outside;
+    style list-style-image: any;
+    property start: Int = 1
+    property reversed: Bool = false
+    property type: String = null
+    slot default
+  }
+
+  provides component li {
+    doc: "HTML5 <li> list item."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    style list-style: any;
+    style list-style-type: any;
+    style list-style-position: inside | outside;
+    style list-style-image: any;
+    property value: Int = null
+    slot default
+  }
+
+  provides component dl {
+    doc: "HTML5 <dl> description list."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component dt {
+    doc: "HTML5 <dt> description term."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component dd {
+    doc: "HTML5 <dd> description details."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  // ---------------------------------------------------------------------------
+  // Table Elements
+  // ---------------------------------------------------------------------------
+
+  provides component table {
+    doc: "HTML5 <table> tabular data element."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    style table-layout: auto | fixed;
+    style border-collapse: collapse | separate;
+    style border-spacing: Length;
+    style caption-side: top | bottom;
+    style empty-cells: show | hide;
+    slot default
+  }
+
+  provides component thead {
+    doc: "HTML5 <thead> table column header row group."
+    styles: [box_model, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component tbody {
+    doc: "HTML5 <tbody> table body row group."
+    styles: [box_model, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component tfoot {
+    doc: "HTML5 <tfoot> table footer row group."
+    styles: [box_model, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component tr {
+    doc: "HTML5 <tr> table row."
+    styles: [box_model, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component th {
+    doc: "HTML5 <th> table header cell."
+    styles: [box_model, typography, visual, positioning, interactive]
+    style empty-cells: show | hide;
+    property colspan: Int = 1
+    property rowspan: Int = 1
+    property scope: String = null
+    property headers: String = null
+    property abbr: String = null
+    slot default
+  }
+
+  provides component td {
+    doc: "HTML5 <td> table data cell."
+    styles: [box_model, typography, visual, positioning, interactive]
+    style empty-cells: show | hide;
+    property colspan: Int = 1
+    property rowspan: Int = 1
+    property headers: String = null
+    slot default
+  }
+
+  provides component caption {
+    doc: "HTML5 <caption> table title."
+    styles: [box_model, typography, visual, positioning, interactive]
+    style caption-side: top | bottom;
+    slot default
+  }
+
+  provides component colgroup {
+    doc: "HTML5 <colgroup> table column group."
+    styles: [box_model, visual]
+    property span: Int = 1
+    slot default
+  }
+
+  provides component col {
+    doc: "HTML5 <col> table column definition."
+    styles: [box_model, visual]
+    property span: Int = 1
+    slot none
+  }
+
+  // ---------------------------------------------------------------------------
+  // Disclosure & Top-Layer Dialog Elements
+  // ---------------------------------------------------------------------------
+
+  provides component details {
+    doc: "HTML5 <details> native disclosure widget."
+    styles: [box_model, flex_container, flex_item, typography, visual, positioning, interactive]
+    property open: Bool = false
+    property name: String = null
+    event toggle(open: Bool)
+    slot default
+  }
+
+  provides component summary {
+    doc: "HTML5 <summary> clickable disclosure heading inside <details>."
+    styles: [box_model, flex_container, flex_item, typography, visual, positioning, interactive]
+    style list-style: any;
+    style list-style-type: any;
+    slot default
+  }
+
+  provides component dialog {
+    doc: "HTML5 <dialog> native top-layer modal or non-modal dialog."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    property open: Bool = false
+    property closedby: String = null
+    event close()
+    event cancel()
+    slot default
+  }
+
+  // ---------------------------------------------------------------------------
+  // Semantic Landmark & Sectioning Elements
+  // ---------------------------------------------------------------------------
+
+  provides component nav {
+    doc: "HTML5 <nav> navigation landmark."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component header {
+    doc: "HTML5 <header> introductory content or masthead landmark."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component footer {
+    doc: "HTML5 <footer> footer landmark."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component main {
+    doc: "HTML5 <main> primary document content landmark."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component section {
+    doc: "HTML5 <section> thematic grouping of content."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component article {
+    doc: "HTML5 <article> self-contained composition."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component aside {
+    doc: "HTML5 <aside> complementary sidebar or callout landmark."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component figure {
+    doc: "HTML5 <figure> self-contained media, diagram, or code listing."
+    styles: [box_model, flex_container, grid_container, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component figcaption {
+    doc: "HTML5 <figcaption> caption or legend for a parent <figure>."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  // ---------------------------------------------------------------------------
+  // Text Semantics, Breaks & Template Elements
+  // ---------------------------------------------------------------------------
+
+  provides component pre {
+    doc: "HTML5 <pre> preformatted text block."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component code {
+    doc: "HTML5 <code> inline computer code fragment."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component blockquote {
+    doc: "HTML5 <blockquote> extended quotation block."
+    styles: [box_model, flex_container, flex_item, typography, visual, positioning, interactive]
+    property cite: String = null
+    slot default
+  }
+
+  provides component hr {
+    doc: "HTML5 <hr> thematic break rule."
+    styles: [box_model, flex_item, visual, positioning]
+    slot none
+  }
+
+  provides component br {
+    doc: "HTML5 <br> explicit line break."
+    styles: [box_model]
+    slot none
+  }
+
+  provides component time {
+    doc: "HTML5 <time> machine-readable date, time, or duration."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    property datetime: String = null
+    slot default
+  }
+
+  provides component mark {
+    doc: "HTML5 <mark> inline highlighted text."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component kbd {
+    doc: "HTML5 <kbd> inline keyboard input representation."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component abbr {
+    doc: "HTML5 <abbr> abbreviation or acronym."
+    styles: [box_model, flex_item, typography, visual, positioning, interactive]
+    slot default
+  }
+
+  provides component template {
+    doc: "HTML5 <template> inert client-side HTML template fragment."
+    slot default
+  }
+}
+
+// =============================================================================
+// Portable `std` Adapters lowered directly onto native `web::*` HTML5 elements
+// =============================================================================
+
+module std {
+  component Box {
+    fun render {
+      <web::div><slot /></web::div>
+    }
+  }
+
+  component Column {
+    style col {
+      display: flex;
+      flex-direction: column;
+    }
+    fun render {
+      <web::div::col><slot /></web::div>
+    }
+  }
+
+  component Row {
+    style row {
+      display: flex;
+      flex-direction: row;
+    }
+    fun render {
+      <web::div::row><slot /></web::div>
+    }
+  }
+
+  component Spacer {
+    style grow {
+      flex: 1 1 auto;
+    }
+    fun render {
+      <web::div::grow />
+    }
+  }
+
+  component Text {
+    fun render {
+      <web::p><slot /></web::p>
+    }
+  }
+
+  component Span {
+    fun render {
+      <web::span><slot /></web::span>
+    }
+  }
+
+  component Code {
+    fun render {
+      <web::pre><web::code><slot /></web::code></web::pre>
+    }
+  }
+
+  component Heading {
+    property level: Int = 1
+    fun render {
+      {when level {
+        1 => <web::h1><slot /></web::h1>
+        2 => <web::h2><slot /></web::h2>
+        3 => <web::h3><slot /></web::h3>
+        4 => <web::h4><slot /></web::h4>
+        5 => <web::h5><slot /></web::h5>
+        _ => <web::h6><slot /></web::h6>
+      }}
+    }
+  }
+
+  component Link {
+    property href: String = ""
+    fun render {
+      <web::a href={href}><slot /></web::a>
+    }
+  }
+
+  component Button {
+    property label: String = ""
+    property disabled: Bool = false
+    event click()
+    fun render {
+      <web::button disabled={disabled} onClick={emit click()}>{label}<slot /></web::button>
+    }
+  }
+
+  component Input {
+    property value: String = ""
+    property placeholder: String = ""
+    property type: String = "text"
+    property disabled: Bool = false
+    event input(value: String)
+    event change(value: Any)
+    fun render {
+      <web::input type={type} value={value} placeholder={placeholder} disabled={disabled} onInput={v => emit input(v)} onChange={v => emit change(v)} />
+    }
+  }
+
+  component Select {
+    property value: String = ""
+    property disabled: Bool = false
+    event change(value: String)
+    fun render {
+      <web::select value={value} disabled={disabled} onChange={v => emit change(v)}><slot /></web::select>
+    }
+  }
+
+  component Option {
+    property value: String = ""
+    property selected: Bool = false
+    property disabled: Bool = false
+    fun render {
+      <web::option value={value} selected={selected} disabled={disabled}><slot /></web::option>
+    }
+  }
+
+  component Checkbox {
+    property checked: Bool = false
+    property disabled: Bool = false
+    event change(checked: Any)
+    fun render {
+      <web::input type="checkbox" checked={checked} disabled={disabled} onChange={v => emit change(v)} />
+    }
+  }
+
+  component Toggle {
+    property checked: Bool = false
+    property disabled: Bool = false
+    event change(checked: Any)
+    fun render {
+      <web::input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={v => emit change(v)} />
+    }
+  }
+
+  component Form {
+    event submit()
+    fun render {
+      <web::form onSubmit={emit submit()}><slot /></web::form>
+    }
+  }
+
+  component List {
+    fun render {
+      <web::ul><slot /></web::ul>
+    }
+  }
+
+  component Item {
+    fun render {
+      <web::li><slot /></web::li>
+    }
+  }
+
+  component Image {
+    property src: String
+    property alt: String = ""
+    fun render {
+      <web::img src={src} alt={alt} />
+    }
+  }
+
+  component ScrollView {
+    style scroll {
+      overflow: auto;
+    }
+    fun render {
+      <web::div::scroll><slot /></web::div>
+    }
+  }
+
+  component Dialog {
+    property open: Bool = false
+    property title: String = ""
+    event close()
+    fun render {
+      <web::dialog open={open} onClose={emit close()}><slot /></web::dialog>
+    }
+  }
+}
