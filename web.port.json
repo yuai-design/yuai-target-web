@@ -7,7 +7,884 @@
     "Link", "Button", "Input", "Select", "Option", "Checkbox", "Toggle",
     "Form", "List", "Item", "Layer", "Host", "ScrollView", "VirtualList"
   ],
-  "widgets": [],
+  "widgets": [
+    "Image",
+    "Picture",
+    "Figure",
+    "Video",
+    "Audio",
+    "Canvas",
+    "Svg",
+    "Iframe",
+    "Dialog",
+    "Details",
+    "Popover",
+    "Tooltip",
+    "ContextMenu",
+    "Menu",
+    "MenuItem",
+    "Textarea",
+    "Slider",
+    "DatePicker",
+    "TimePicker",
+    "ColorPicker",
+    "FileInput",
+    "SearchInput",
+    "Fieldset",
+    "Label",
+    "Datalist",
+    "RadioGroup",
+    "Radio",
+    "Output",
+    "Table",
+    "TableHead",
+    "TableBody",
+    "TableFoot",
+    "TableRow",
+    "TableCell",
+    "Header",
+    "Footer",
+    "Nav",
+    "Main",
+    "Aside",
+    "Article",
+    "Section",
+    "Divider",
+    "Blockquote",
+    "Pre",
+    "Kbd",
+    "Mark",
+    "Time",
+    "Progress",
+    "Meter",
+    "Badge",
+    "Alert",
+    "Toast",
+    "Tabs",
+    "Tab",
+    "TabPanel",
+    "Breadcrumb",
+    "Pagination",
+    "Accordion",
+    "AccordionItem"
+  ],
+  "components": [
+    {
+      "name": "Image",
+      "doc": "Native HTML <img> element with responsive srcset/sizes, lazy loading, and decoding hints.",
+      "properties": [
+        { "name": "src", "ty": "String", "required": true },
+        { "name": "alt", "ty": "String", "default": "" },
+        { "name": "width", "ty": "Int", "default": 0 },
+        { "name": "height", "ty": "Int", "default": 0 },
+        { "name": "srcset", "ty": "String", "default": "" },
+        { "name": "sizes", "ty": "String", "default": "" },
+        { "name": "loading", "ty": "String", "default": "eager" },
+        { "name": "decoding", "ty": "String", "default": "auto" },
+        { "name": "fetchPriority", "ty": "String", "default": "auto" },
+        { "name": "crossOrigin", "ty": "String", "default": "" },
+        { "name": "referrerPolicy", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "load", "params": [{ "name": "naturalWidth", "ty": "Int" }, { "name": "naturalHeight", "ty": "Int" }] },
+        { "name": "error", "params": [{ "name": "message", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Picture",
+      "doc": "Native HTML <picture> container for art-directed and format-negotiated responsive images.",
+      "properties": [
+        { "name": "src", "ty": "String", "required": true },
+        { "name": "alt", "ty": "String", "default": "" },
+        { "name": "loading", "ty": "String", "default": "eager" }
+      ],
+      "events": [
+        { "name": "load", "params": [{ "name": "currentSrc", "ty": "String" }] },
+        { "name": "error", "params": [{ "name": "message", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["sources", "fallback"] }
+    },
+    {
+      "name": "Figure",
+      "doc": "Semantic HTML <figure> container for self-contained media, diagrams, or code with an optional <figcaption>.",
+      "properties": [
+        { "name": "caption", "ty": "String", "default": "" },
+        { "name": "captionPosition", "ty": "String", "default": "bottom" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["caption"] }
+    },
+    {
+      "name": "Video",
+      "doc": "Native HTML5 <video> player with playback controls, poster frame, tracks, and media lifecycle events.",
+      "properties": [
+        { "name": "src", "ty": "String", "default": "" },
+        { "name": "poster", "ty": "String", "default": "" },
+        { "name": "controls", "ty": "Bool", "default": true },
+        { "name": "autoplay", "ty": "Bool", "default": false },
+        { "name": "loop", "ty": "Bool", "default": false },
+        { "name": "muted", "ty": "Bool", "default": false },
+        { "name": "playsInline", "ty": "Bool", "default": true },
+        { "name": "preload", "ty": "String", "default": "metadata" },
+        { "name": "width", "ty": "Int", "default": 0 },
+        { "name": "height", "ty": "Int", "default": 0 },
+        { "name": "volume", "ty": "Float", "default": 1.0 },
+        { "name": "playbackRate", "ty": "Float", "default": 1.0 },
+        { "name": "crossOrigin", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "play", "params": [] },
+        { "name": "pause", "params": [] },
+        { "name": "ended", "params": [] },
+        { "name": "timeUpdate", "params": [{ "name": "currentTime", "ty": "Float" }, { "name": "duration", "ty": "Float" }] },
+        { "name": "volumeChange", "params": [{ "name": "volume", "ty": "Float" }, { "name": "muted", "ty": "Bool" }] },
+        { "name": "loadedMetadata", "params": [{ "name": "duration", "ty": "Float" }, { "name": "videoWidth", "ty": "Int" }, { "name": "videoHeight", "ty": "Int" }] },
+        { "name": "error", "params": [{ "name": "code", "ty": "Int" }, { "name": "message", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["tracks", "fallback"] }
+    },
+    {
+      "name": "Audio",
+      "doc": "Native HTML5 <audio> player with playback controls, preloading, and media lifecycle events.",
+      "properties": [
+        { "name": "src", "ty": "String", "default": "" },
+        { "name": "controls", "ty": "Bool", "default": true },
+        { "name": "autoplay", "ty": "Bool", "default": false },
+        { "name": "loop", "ty": "Bool", "default": false },
+        { "name": "muted", "ty": "Bool", "default": false },
+        { "name": "preload", "ty": "String", "default": "metadata" },
+        { "name": "volume", "ty": "Float", "default": 1.0 },
+        { "name": "playbackRate", "ty": "Float", "default": 1.0 },
+        { "name": "crossOrigin", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "play", "params": [] },
+        { "name": "pause", "params": [] },
+        { "name": "ended", "params": [] },
+        { "name": "timeUpdate", "params": [{ "name": "currentTime", "ty": "Float" }, { "name": "duration", "ty": "Float" }] },
+        { "name": "volumeChange", "params": [{ "name": "volume", "ty": "Float" }, { "name": "muted", "ty": "Bool" }] },
+        { "name": "loadedMetadata", "params": [{ "name": "duration", "ty": "Float" }] },
+        { "name": "error", "params": [{ "name": "code", "ty": "Int" }, { "name": "message", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["fallback"] }
+    },
+    {
+      "name": "Canvas",
+      "doc": "Native HTML5 <canvas> bitmap drawing surface supporting 2D, WebGL, and WebGPU contexts.",
+      "properties": [
+        { "name": "width", "ty": "Int", "default": 300 },
+        { "name": "height", "ty": "Int", "default": 150 },
+        { "name": "context", "ty": "String", "default": "2d" },
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "ready", "params": [{ "name": "width", "ty": "Int" }, { "name": "height", "ty": "Int" }] },
+        { "name": "resize", "params": [{ "name": "width", "ty": "Int" }, { "name": "height", "ty": "Int" }] },
+        { "name": "pointerDown", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }, { "name": "button", "ty": "Int" }] },
+        { "name": "pointerMove", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }] },
+        { "name": "pointerUp", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }, { "name": "button", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Svg",
+      "doc": "Inline Scalable Vector Graphics (<svg>) surface for icons, charts, and vector illustrations.",
+      "properties": [
+        { "name": "viewBox", "ty": "String", "default": "0 0 24 24" },
+        { "name": "width", "ty": "String", "default": "" },
+        { "name": "height", "ty": "String", "default": "" },
+        { "name": "preserveAspectRatio", "ty": "String", "default": "xMidYMid meet" },
+        { "name": "markup", "ty": "String", "default": "" },
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "decorative", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Iframe",
+      "doc": "Sandboxed HTML <iframe> browsing context for embedding external documents or inline HTML.",
+      "properties": [
+        { "name": "src", "ty": "String", "default": "" },
+        { "name": "srcDoc", "ty": "String", "default": "" },
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "name", "ty": "String", "default": "" },
+        { "name": "sandbox", "ty": "String", "default": "" },
+        { "name": "allow", "ty": "String", "default": "" },
+        { "name": "loading", "ty": "String", "default": "lazy" },
+        { "name": "referrerPolicy", "ty": "String", "default": "no-referrer" },
+        { "name": "width", "ty": "String", "default": "" },
+        { "name": "height", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "load", "params": [] },
+        { "name": "error", "params": [{ "name": "message", "ty": "String" }] },
+        { "name": "message", "params": [{ "name": "data", "ty": "Any" }, { "name": "origin", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Dialog",
+      "doc": "Native HTML <dialog> element supporting top-layer modal and non-modal presentation with Escape-to-close.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "modal", "ty": "Bool", "default": true },
+        { "name": "closedBy", "ty": "String", "default": "closerequest" },
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "returnValue", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "close", "params": [{ "name": "returnValue", "ty": "String" }] },
+        { "name": "cancel", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["header", "footer"] }
+    },
+    {
+      "name": "Details",
+      "doc": "Native HTML <details> disclosure widget with a toggleable <summary> heading and optional exclusive accordion name.",
+      "properties": [
+        { "name": "summary", "ty": "String", "default": "" },
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "name", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "toggle", "params": [{ "name": "open", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["summary"] }
+    },
+    {
+      "name": "Popover",
+      "doc": "Top-layer HTML Popover API surface (popover='auto' | 'manual' | 'hint') with light-dismiss and anchor placement.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "mode", "ty": "String", "default": "auto" },
+        { "name": "placement", "ty": "String", "default": "bottom" },
+        { "name": "offset", "ty": "Int", "default": 6 }
+      ],
+      "events": [
+        { "name": "beforeToggle", "params": [{ "name": "oldState", "ty": "String" }, { "name": "newState", "ty": "String" }] },
+        { "name": "toggle", "params": [{ "name": "open", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["trigger"] }
+    },
+    {
+      "name": "Tooltip",
+      "doc": "Accessible floating tooltip (role='tooltip') triggered on hover and focus around an anchor element.",
+      "properties": [
+        { "name": "content", "ty": "String", "default": "" },
+        { "name": "placement", "ty": "String", "default": "top" },
+        { "name": "delayMs", "ty": "Int", "default": 300 },
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "openChange", "params": [{ "name": "open", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["content"] }
+    },
+    {
+      "name": "ContextMenu",
+      "doc": "Right-click or long-press contextual menu anchored to pointer coordinates with keyboard navigation and light-dismiss.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "openChange", "params": [{ "name": "open", "ty": "Bool" }, { "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }] },
+        { "name": "select", "params": [{ "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["menu"] }
+    },
+    {
+      "name": "Menu",
+      "doc": "WAI-ARIA menu and dropdown action list (role='menu') supporting roving focus, keyboard navigation, and submenus.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "placement", "ty": "String", "default": "bottom-start" },
+        { "name": "loop", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "openChange", "params": [{ "name": "open", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["trigger"] }
+    },
+    {
+      "name": "MenuItem",
+      "doc": "Accessible menu item (role='menuitem', 'menuitemcheckbox', or 'menuitemradio') inside a Menu or ContextMenu.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "value", "ty": "String", "default": "" },
+        { "name": "role", "ty": "String", "default": "menuitem" },
+        { "name": "checked", "ty": "Bool", "default": false },
+        { "name": "disabled", "ty": "Bool", "default": false },
+        { "name": "shortcut", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["icon", "shortcut"] }
+    },
+    {
+      "name": "Textarea",
+      "doc": "Native HTML <textarea> multi-line text input with row sizing, wrapping, spellcheck, and length constraints.",
+      "properties": [
+        { "name": "value", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "name", "ty": "String", "default": "" },
+        { "name": "rows", "ty": "Int", "default": 4 },
+        { "name": "cols", "ty": "Int", "default": 0 },
+        { "name": "maxLength", "ty": "Int", "default": 0 },
+        { "name": "minLength", "ty": "Int", "default": 0 },
+        { "name": "wrap", "ty": "String", "default": "soft" },
+        { "name": "disabled", "ty": "Bool", "default": false },
+        { "name": "readOnly", "ty": "Bool", "default": false },
+        { "name": "required", "ty": "Bool", "default": false },
+        { "name": "autoFocus", "ty": "Bool", "default": false },
+        { "name": "spellCheck", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "input", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "change", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "select", "params": [{ "name": "start", "ty": "Int" }, { "name": "end", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Slider",
+      "doc": "Native HTML <input type='range'> numeric slider with bounds, step increment, orientation, and optional datalist ticks.",
+      "properties": [
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "min", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 100.0 },
+        { "name": "step", "ty": "Float", "default": 1.0 },
+        { "name": "name", "ty": "String", "default": "" },
+        { "name": "list", "ty": "String", "default": "" },
+        { "name": "orientation", "ty": "String", "default": "horizontal" },
+        { "name": "disabled", "ty": "Bool", "default": false },
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "input", "params": [{ "name": "value", "ty": "Float" }] },
+        { "name": "change", "params": [{ "name": "value", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "DatePicker",
+      "doc": "Native HTML date input (<input type='date'>, 'datetime-local', 'month', or 'week') using ISO-8601 value strings.",
+      "properties": [
+        { "name": "value", "ty": "String", "default": "" },
+        { "name": "min", "ty": "String", "default": "" },
+        { "name": "max", "ty": "String", "default": "" },
+        { "name": "step", "ty": "Int", "default": 1 },
+        { "name": "mode", "ty": "String", "default": "date" },
+        { "name": "name", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false },
+        { "name": "readOnly", "ty": "Bool", "default": false },
+        { "name": "required", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "input", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "change", "params": [{ "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "TimePicker",
+      "doc": "Native HTML <input type='time'> selector using 24-hour HH:MM or HH:MM:SS value strings.",
+      "properties": [
+        { "name": "value", "ty": "String", "default": "" },
+        { "name": "min", "ty": "String", "default": "" },
+        { "name": "max", "ty": "String", "default": "" },
+        { "name": "step", "ty": "Int", "default": 60 },
+        { "name": "name", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false },
+        { "name": "readOnly", "ty": "Bool", "default": false },
+        { "name": "required", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "input", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "change", "params": [{ "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "ColorPicker",
+      "doc": "Native HTML <input type='color'> sRGB hex color selector (#rrggbb) with optional alpha and datalist swatches.",
+      "properties": [
+        { "name": "value", "ty": "String", "default": "#000000" },
+        { "name": "name", "ty": "String", "default": "" },
+        { "name": "list", "ty": "String", "default": "" },
+        { "name": "alpha", "ty": "Bool", "default": false },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "input", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "change", "params": [{ "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "FileInput",
+      "doc": "Native HTML <input type='file'> file chooser supporting MIME/extension filters, multiple files, and media capture.",
+      "properties": [
+        { "name": "name", "ty": "String", "default": "" },
+        { "name": "accept", "ty": "String", "default": "" },
+        { "name": "multiple", "ty": "Bool", "default": false },
+        { "name": "capture", "ty": "String", "default": "" },
+        { "name": "webkitDirectory", "ty": "Bool", "default": false },
+        { "name": "disabled", "ty": "Bool", "default": false },
+        { "name": "required", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "files", "ty": "List(Any)" }] },
+        { "name": "cancel", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "SearchInput",
+      "doc": "Native HTML <input type='search'> field with built-in clear semantics, datalist suggestions, and search submit.",
+      "properties": [
+        { "name": "value", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "Search..." },
+        { "name": "name", "ty": "String", "default": "" },
+        { "name": "list", "ty": "String", "default": "" },
+        { "name": "autoComplete", "ty": "String", "default": "off" },
+        { "name": "disabled", "ty": "Bool", "default": false },
+        { "name": "required", "ty": "Bool", "default": false },
+        { "name": "autoFocus", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "input", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "change", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "search", "params": [{ "name": "query", "ty": "String" }] },
+        { "name": "clear", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["prefix", "suffix"] }
+    },
+    {
+      "name": "Fieldset",
+      "doc": "Native HTML <fieldset> grouping related form controls with an optional <legend> and collective disabled state.",
+      "properties": [
+        { "name": "legend", "ty": "String", "default": "" },
+        { "name": "name", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["legend"] }
+    },
+    {
+      "name": "Label",
+      "doc": "Native HTML <label> associating accessible caption text with a form control via htmlFor or wrapping.",
+      "properties": [
+        { "name": "htmlFor", "ty": "String", "default": "" },
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "required", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Datalist",
+      "doc": "Native HTML <datalist> providing autocomplete suggestion options linked to inputs via matching id.",
+      "properties": [
+        { "name": "id", "ty": "String", "required": true },
+        { "name": "options", "ty": "List(String)", "default": [] }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "RadioGroup",
+      "doc": "Accessible WAI-ARIA radio group (role='radiogroup') managing single-choice selection across child Radio inputs.",
+      "properties": [
+        { "name": "name", "ty": "String", "required": true },
+        { "name": "value", "ty": "String", "default": "" },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "orientation", "ty": "String", "default": "vertical" },
+        { "name": "disabled", "ty": "Bool", "default": false },
+        { "name": "required", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Radio",
+      "doc": "Native HTML <input type='radio'> single-choice option within a RadioGroup.",
+      "properties": [
+        { "name": "value", "ty": "String", "required": true },
+        { "name": "name", "ty": "String", "default": "" },
+        { "name": "checked", "ty": "Bool", "default": false },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "checked", "ty": "Bool" }, { "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Output",
+      "doc": "Native HTML <output> element representing the live result of a calculation or user interaction.",
+      "properties": [
+        { "name": "value", "ty": "String", "default": "" },
+        { "name": "name", "ty": "String", "default": "" },
+        { "name": "htmlFor", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Table",
+      "doc": "Native HTML <table> for structured tabular data with optional <caption>, header, body, and footer sections.",
+      "properties": [
+        { "name": "caption", "ty": "String", "default": "" },
+        { "name": "striped", "ty": "Bool", "default": false },
+        { "name": "stickyHeader", "ty": "Bool", "default": false },
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["caption", "colgroup", "head", "body", "foot"] }
+    },
+    {
+      "name": "TableHead",
+      "doc": "Native HTML <thead> section grouping column header rows inside a Table.",
+      "properties": [],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "TableBody",
+      "doc": "Native HTML <tbody> section grouping primary data rows inside a Table.",
+      "properties": [],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "TableFoot",
+      "doc": "Native HTML <tfoot> section grouping summary or footer rows inside a Table.",
+      "properties": [],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "TableRow",
+      "doc": "Native HTML <tr> table row containing TableCell elements.",
+      "properties": [
+        { "name": "selected", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "TableCell",
+      "doc": "Native HTML <td> or <th> cell supporting header semantics, scope, spanning, alignment, and aria-sort.",
+      "properties": [
+        { "name": "header", "ty": "Bool", "default": false },
+        { "name": "scope", "ty": "String", "default": "" },
+        { "name": "colSpan", "ty": "Int", "default": 1 },
+        { "name": "rowSpan", "ty": "Int", "default": 1 },
+        { "name": "align", "ty": "String", "default": "start" },
+        { "name": "sort", "ty": "String", "default": "none" }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Header",
+      "doc": "Semantic HTML <header> landmark for introductory content, page mastheads, or section headers.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["start", "end"] }
+    },
+    {
+      "name": "Footer",
+      "doc": "Semantic HTML <footer> landmark for page or section metadata, links, and copyright notices.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Nav",
+      "doc": "Semantic HTML <nav> landmark wrapping primary, secondary, or in-page navigation links.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Main",
+      "doc": "Semantic HTML <main> landmark enclosing the dominant primary content of the document.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Aside",
+      "doc": "Semantic HTML <aside> complementary landmark for sidebars, callouts, or tangentially related content.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Article",
+      "doc": "Semantic HTML <article> container for self-contained, independently distributable content.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["header", "footer"] }
+    },
+    {
+      "name": "Section",
+      "doc": "Semantic HTML <section> thematic grouping of content, typically paired with a heading.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Divider",
+      "doc": "Native HTML <hr> thematic break / ARIA role='separator' rule in horizontal or vertical orientation.",
+      "properties": [
+        { "name": "orientation", "ty": "String", "default": "horizontal" },
+        { "name": "decorative", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Blockquote",
+      "doc": "Semantic HTML <blockquote> for extended quotations with an optional citation URL.",
+      "properties": [
+        { "name": "cite", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["footer"] }
+    },
+    {
+      "name": "Pre",
+      "doc": "Native HTML <pre> block preserving preformatted whitespace and explicit line breaks.",
+      "properties": [
+        { "name": "wrap", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Kbd",
+      "doc": "Semantic HTML <kbd> inline element representing keyboard keys, shortcuts, or user input.",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Mark",
+      "doc": "Semantic HTML <mark> inline highlight for search matches or contextually relevant text.",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Time",
+      "doc": "Semantic HTML <time> element encoding a machine-readable ISO-8601 date, time, or duration.",
+      "properties": [
+        { "name": "dateTime", "ty": "String", "default": "" },
+        { "name": "text", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Progress",
+      "doc": "Native HTML <progress> indicator for determinate or indeterminate task completion.",
+      "properties": [
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 1.0 },
+        { "name": "indeterminate", "ty": "Bool", "default": false },
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Meter",
+      "doc": "Native HTML <meter> scalar measurement gauge within a known range with low, high, and optimum thresholds.",
+      "properties": [
+        { "name": "value", "ty": "Float", "required": true },
+        { "name": "min", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 1.0 },
+        { "name": "low", "ty": "Float", "default": 0.0 },
+        { "name": "high", "ty": "Float", "default": 1.0 },
+        { "name": "optimum", "ty": "Float", "default": 0.5 },
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Badge",
+      "doc": "Inline status, label, or numeric count indicator with semantic tone variants.",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "variant", "ty": "String", "default": "neutral" },
+        { "name": "pill", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Alert",
+      "doc": "Accessible ARIA live-region banner (role='alert' or role='status') for prominent inline feedback.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "message", "ty": "String", "default": "" },
+        { "name": "severity", "ty": "String", "default": "info" },
+        { "name": "live", "ty": "String", "default": "polite" },
+        { "name": "dismissible", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["icon", "actions"] }
+    },
+    {
+      "name": "Toast",
+      "doc": "Transient non-blocking notification surface announced via an ARIA live region with auto-dismiss and optional action.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "message", "ty": "String", "default": "" },
+        { "name": "variant", "ty": "String", "default": "info" },
+        { "name": "durationMs", "ty": "Int", "default": 4000 },
+        { "name": "dismissible", "ty": "Bool", "default": true },
+        { "name": "position", "ty": "String", "default": "bottom-end" }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] },
+        { "name": "action", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["action"] }
+    },
+    {
+      "name": "Tabs",
+      "doc": "WAI-ARIA Tabs container (role='tablist') coordinating keyboard-navigable Tab triggers and TabPanel views.",
+      "properties": [
+        { "name": "value", "ty": "String", "default": "" },
+        { "name": "orientation", "ty": "String", "default": "horizontal" },
+        { "name": "activation", "ty": "String", "default": "automatic" },
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["list", "panels"] }
+    },
+    {
+      "name": "Tab",
+      "doc": "Individual WAI-ARIA tab trigger (role='tab') activating a matching TabPanel by value.",
+      "properties": [
+        { "name": "value", "ty": "String", "required": true },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["icon"] }
+    },
+    {
+      "name": "TabPanel",
+      "doc": "WAI-ARIA tab panel (role='tabpanel') displaying content when its value matches the active Tabs selection.",
+      "properties": [
+        { "name": "value", "ty": "String", "required": true },
+        { "name": "lazy", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Breadcrumb",
+      "doc": "WAI-ARIA Breadcrumb navigation trail (<nav> + <ol>) showing hierarchical location with configurable separator.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "Breadcrumb" },
+        { "name": "separator", "ty": "String", "default": "/" }
+      ],
+      "events": [
+        { "name": "navigate", "params": [{ "name": "href", "ty": "String" }, { "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["separator"] }
+    },
+    {
+      "name": "Pagination",
+      "doc": "Accessible page navigation bar (<nav>) with previous/next controls, boundary pages, and sibling windowing.",
+      "properties": [
+        { "name": "page", "ty": "Int", "default": 1 },
+        { "name": "totalPages", "ty": "Int", "required": true },
+        { "name": "siblingCount", "ty": "Int", "default": 1 },
+        { "name": "boundaryCount", "ty": "Int", "default": 1 },
+        { "name": "showEdges", "ty": "Bool", "default": false },
+        { "name": "disabled", "ty": "Bool", "default": false },
+        { "name": "label", "ty": "String", "default": "Pagination" }
+      ],
+      "events": [
+        { "name": "pageChange", "params": [{ "name": "page", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["prev", "next"] }
+    },
+    {
+      "name": "Accordion",
+      "doc": "WAI-ARIA Accordion container managing one or more collapsible AccordionItem disclosure sections.",
+      "properties": [
+        { "name": "multiple", "ty": "Bool", "default": false },
+        { "name": "collapsible", "ty": "Bool", "default": true },
+        { "name": "value", "ty": "List(String)", "default": [] }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "value", "ty": "List(String)" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "AccordionItem",
+      "doc": "Individual collapsible section within an Accordion pairing a trigger heading with a disclosure region.",
+      "properties": [
+        { "name": "value", "ty": "String", "required": true },
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "toggle", "params": [{ "name": "open", "ty": "Bool" }, { "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["trigger"] }
+    }
+  ],
   "styles": [
     "padding", "padding-top", "padding-right", "padding-bottom", "padding-left",
     "padding-inline", "padding-inline-start", "padding-inline-end",
