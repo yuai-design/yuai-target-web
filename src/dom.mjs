@@ -1,5 +1,5 @@
 /**
- * Tiny zero-dependency Browser DOM Kernel (~60 LOC).
+ * Tiny zero-dependency Browser DOM Kernel.
  * Works identically in Thin-Kernel (server-driven delta) mode and Client Wasm mode.
  */
 
@@ -39,6 +39,10 @@ const BOOLEAN_ATTRS = new Set([
   "open",
 ]);
 
+function cssVarSlug(k) {
+  return String(k).replace(/[^a-zA-Z0-9-]/g, "-");
+}
+
 function mapHtmlAttr(k) {
   switch (k) {
     case "a11y-role": return "role";
@@ -52,7 +56,33 @@ function mapHtmlAttr(k) {
 }
 
 function setDomAttr(el, name, value) {
+  if (el.hasAttribute("data-y-layer") && (name === "x" || name === "y")) {
+    el.style[name === "x" ? "left" : "top"] = `${value}px`;
+    return;
+  }
   const htmlAttr = mapHtmlAttr(name);
+  if (htmlAttr === "class") {
+    const base = (el.getAttribute("data-y-classes") || "").split(" ").filter(Boolean);
+    const extra = String(value || "").split(/\s+/).filter(Boolean);
+    el.className = [...base, ...extra].join(" ");
+    return;
+  }
+  if (htmlAttr === "style") {
+    // Preserve `--y-*` CSS custom properties while updating inline declarations
+    const savedVars = [];
+    for (let i = 0; i < el.style.length; i++) {
+      const prop = el.style[i];
+      if (prop.startsWith("--y-")) {
+        savedVars.push([prop, el.style.getPropertyValue(prop)]);
+      }
+    }
+    const baseStyle = el.getAttribute("data-y-base-style") || "";
+    el.style.cssText = [baseStyle, value || ""].filter(Boolean).join("; ");
+    for (const [k, v] of savedVars) {
+      el.style.setProperty(k, v);
+    }
+    return;
+  }
   if (BOOLEAN_ATTRS.has(htmlAttr)) {
     const truthy = value !== false && value !== "false" && value !== "" && value != null;
     if (truthy) {
@@ -84,17 +114,32 @@ export function createDomNode(node) {
   if (node.events && node.events.length > 0) {
     el.setAttribute("data-y-on", node.events.join(","));
   }
+  const baseClasses = [];
   if (node.style_id) {
     el.classList.add(node.style_id);
+    baseClasses.push(node.style_id);
   }
   for (const extra of node.extra_style_ids || []) {
     el.classList.add(extra);
+    baseClasses.push(extra);
   }
-  if (node.tag === "Layer" && node.attrs && ("x" in node.attrs || "y" in node.attrs)) {
-    const x = node.attrs.x ?? "0";
-    const y = node.attrs.y ?? "0";
-    el.setAttribute("style", `position: fixed; left: ${x}px; top: ${y}px; z-index: 1000`);
+  if (baseClasses.length > 0) {
+    el.setAttribute("data-y-classes", baseClasses.join(" "));
+  }
+  if (node.tag === "Layer") {
+    el.setAttribute("data-y-layer", "");
+    if (node.attrs && ("x" in node.attrs || "y" in node.attrs)) {
+      const x = node.attrs.x ?? "0";
+      const y = node.attrs.y ?? "0";
+      const s = `position: fixed; left: ${x}px; top: ${y}px; z-index: 1000`;
+      el.setAttribute("data-y-base-style", s);
+      el.setAttribute("style", s);
+    } else if (defaultStyle) {
+      el.setAttribute("data-y-base-style", defaultStyle);
+      el.setAttribute("style", defaultStyle);
+    }
   } else if (defaultStyle) {
+    el.setAttribute("data-y-base-style", defaultStyle);
     el.setAttribute("style", defaultStyle);
   }
   if (node.tag === "Checkbox" && !(node.attrs && "type" in node.attrs)) {
@@ -104,11 +149,14 @@ export function createDomNode(node) {
     if (!(node.attrs && ("a11y-role" in node.attrs || "role" in node.attrs))) el.setAttribute("role", "switch");
   }
   for (const [k, v] of Object.entries(node.style_props || {})) {
-    el.style.setProperty(`--y-${k}`, v);
+    el.style.setProperty(`--y-${cssVarSlug(k)}`, v);
   }
   for (const [k, v] of Object.entries(node.attrs || {})) {
     if (node.tag === "Layer" && (k === "x" || k === "y")) continue;
     setDomAttr(el, k, v);
+  }
+  if (node.props && Object.keys(node.props).length > 0) {
+    el.__yuaiProps = { ...node.props };
   }
   for (const child of node.children || []) {
     el.appendChild(createDomNode(child));
@@ -143,22 +191,47 @@ export function applyPatches(rootEl, patches) {
       case "remove_attr": {
         const el = find(patch.node_id);
         if (el) {
-          const htmlAttr = mapHtmlAttr(patch.name);
-          el.removeAttribute(htmlAttr);
-          if (BOOLEAN_ATTRS.has(htmlAttr) && htmlAttr in el) {
-            el[htmlAttr] = false;
+          if (el.hasAttribute("data-y-layer") && (patch.name === "x" || patch.name === "y")) {
+            el.style[patch.name === "x" ? "left" : "top"] = "";
+            break;
           }
+          const htmlAttr = mapHtmlAttr(patch.name);
+          if (htmlAttr === "class") {
+            el.className = el.getAttribute("data-y-classes") || "";
+          } else if (htmlAttr === "style") {
+            setDomAttr(el, "style", "");
+          } else {
+            el.removeAttribute(htmlAttr);
+            if (BOOLEAN_ATTRS.has(htmlAttr) && htmlAttr in el) {
+              el[htmlAttr] = false;
+            }
+          }
+        }
+        break;
+      }
+      case "set_prop": {
+        const el = find(patch.node_id);
+        if (el) {
+          el.__yuaiProps = el.__yuaiProps || {};
+          el.__yuaiProps[patch.name] = patch.value;
+        }
+        break;
+      }
+      case "remove_prop": {
+        const el = find(patch.node_id);
+        if (el && el.__yuaiProps) {
+          delete el.__yuaiProps[patch.name];
         }
         break;
       }
       case "set_style_prop": {
         const el = find(patch.node_id);
-        if (el) el.style.setProperty(`--y-${patch.name}`, patch.value);
+        if (el) el.style.setProperty(`--y-${cssVarSlug(patch.name)}`, patch.value);
         break;
       }
       case "remove_style_prop": {
         const el = find(patch.node_id);
-        if (el) el.style.removeProperty(`--y-${patch.name}`);
+        if (el) el.style.removeProperty(`--y-${cssVarSlug(patch.name)}`);
         break;
       }
       case "replace_node": {
@@ -185,7 +258,9 @@ export function applyPatches(rootEl, patches) {
         const parent = find(patch.parent_id);
         const child = find(patch.node_id);
         if (parent && child) {
-          const ref = parent.children[patch.to_index] || null;
+          const curIdx = Array.prototype.indexOf.call(parent.children, child);
+          const adjustedIdx = curIdx >= 0 && curIdx < patch.to_index ? patch.to_index + 1 : patch.to_index;
+          const ref = parent.children[adjustedIdx] || null;
           parent.insertBefore(child, ref);
         }
         break;
@@ -200,11 +275,23 @@ export function applyPatches(rootEl, patches) {
 }
 
 export function bindEvents(rootEl, onUserEvent) {
-  const handle = (eventName) => (domEvent) => {
-    const target = domEvent.target?.closest?.("[data-y-on]");
-    if (!target || !rootEl.contains(target)) return;
-    const allowed = (target.getAttribute("data-y-on") || "").split(",");
-    if (!allowed.includes(eventName)) return;
+  const findListeningTarget = (startEl, eventNames) => {
+    let cur = startEl?.closest?.("[data-y-on]");
+    while (cur && rootEl.contains(cur)) {
+      const allowed = (cur.getAttribute("data-y-on") || "").split(",");
+      for (const name of eventNames) {
+        if (allowed.includes(name)) return { target: cur, eventName: name };
+      }
+      cur = cur.parentElement?.closest?.("[data-y-on]");
+    }
+    return null;
+  };
+
+  const handle = (eventNames) => (domEvent) => {
+    const names = Array.isArray(eventNames) ? eventNames : [eventNames];
+    const match = findListeningTarget(domEvent.target, names);
+    if (!match) return;
+    const { target, eventName } = match;
 
     const nodeId = Number(target.getAttribute("data-y"));
     let payload = null;
@@ -224,6 +311,8 @@ export function bindEvents(rootEl, onUserEvent) {
         alt: domEvent.altKey,
         meta: domEvent.metaKey,
       };
+    } else if (eventName === "hover") {
+      payload = domEvent.type === "mouseover";
     }
 
     onUserEvent({
@@ -239,7 +328,11 @@ export function bindEvents(rootEl, onUserEvent) {
     ["input", handle("input")],
     ["change", handle("change")],
     ["submit", handle("submit")],
-    ["keydown", handle("keydown")],
+    ["keydown", handle(["keydown", "key"])],
+    ["focusin", handle("focus")],
+    ["focusout", handle("blur")],
+    ["mouseover", handle("hover")],
+    ["mouseout", handle("hover")],
   ];
   for (const [name, fn] of listeners) {
     rootEl.addEventListener(name, fn);
