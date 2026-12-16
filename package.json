@@ -9,6 +9,7 @@
     "./port": "./web.port.json"
   },
   "scripts": {
+    "test": "node --test test/web.test.mjs",
     "build:wasm": "wasm-pack build ../yuai --target web --out-dir ../yuai-target-web/wasm --no-default-features --features wasm"
   }
 }
