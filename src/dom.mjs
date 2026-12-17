@@ -22,6 +22,7 @@ const PRIMITIVE_TAG_MAP = {
   Form: ["form", null],
   List: ["ul", null],
   Item: ["li", null],
+  Divider: ["hr", null],
   Layer: ["div", "position: fixed; inset: 0; z-index: 1000"],
   ScrollView: ["div", "overflow: auto"],
   VirtualList: ["div", "overflow: auto"],
