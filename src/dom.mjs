@@ -120,7 +120,11 @@ export function createDomNode(node) {
     span.textContent = node.text;
     return span;
   }
-  const rawTag = node.tag.startsWith("web::") ? node.tag.slice(5) : node.tag;
+  const rawTag = node.tag.startsWith("web::")
+    ? node.tag.slice(5)
+    : node.tag.includes("::")
+      ? node.tag.replace(/::/g, "-").toLowerCase()
+      : node.tag;
   const [htmlTag, defaultStyle] = PRIMITIVE_TAG_MAP[rawTag] || [rawTag, null];
   const el = document.createElement(htmlTag);
   el.setAttribute("data-y", String(node.id));
