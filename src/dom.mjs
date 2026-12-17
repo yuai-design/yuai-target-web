@@ -66,6 +66,62 @@ function mapHtmlAttr(k) {
   }
 }
 
+const URL_ATTRS = new Set(["href", "src", "action", "formaction"]);
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+export function sanitizeUrl(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  const normalized = trimmed.replace(/[\u0000-\u0020]+/g, "").toLowerCase();
+  if (
+    normalized.startsWith("javascript:") ||
+    normalized.startsWith("vbscript:") ||
+    normalized.startsWith("data:text/html")
+  ) {
+    return "";
+  }
+  return trimmed;
+}
+
+export function sanitizeCssVarValue(raw) {
+  return String(raw ?? "").replace(/\/\*|[;{}\r\n]/g, "");
+}
+
+const activeFocusTraps = new WeakMap();
+
+function getFocusable(container) {
+  if (!container?.querySelectorAll) return [];
+  return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR));
+}
+
+function syncFocusTraps(rootEl) {
+  if (!rootEl?.querySelectorAll || typeof document === "undefined") return;
+  const current = new Set(rootEl.querySelectorAll("[data-yuai-focus-trap]"));
+  let tracked = activeFocusTraps.get(rootEl);
+  if (!tracked) {
+    tracked = new Map();
+    activeFocusTraps.set(rootEl, tracked);
+  }
+  for (const [trapEl, prevFocus] of Array.from(tracked.entries())) {
+    if (!current.has(trapEl)) {
+      tracked.delete(trapEl);
+      if (prevFocus && prevFocus.isConnected && typeof prevFocus.focus === "function") {
+        prevFocus.focus();
+      }
+    }
+  }
+  for (const trapEl of current) {
+    if (!tracked.has(trapEl)) {
+      tracked.set(trapEl, document.activeElement || null);
+      const focusables = getFocusable(trapEl);
+      if (focusables.length > 0 && typeof focusables[0].focus === "function") {
+        focusables[0].focus();
+      }
+    }
+  }
+}
+
 function setDomAttr(el, name, value) {
   if (name === "yuai:key") return;
   if (el.hasAttribute("data-y-layer") && (name === "x" || name === "y")) {
@@ -107,9 +163,10 @@ function setDomAttr(el, name, value) {
     }
     return;
   }
-  el.setAttribute(htmlAttr, value);
+  const safeValue = URL_ATTRS.has(htmlAttr) ? sanitizeUrl(value) : value;
+  el.setAttribute(htmlAttr, safeValue);
   if (htmlAttr === "value" && "value" in el) {
-    el.value = value;
+    el.value = safeValue;
   }
 }
 
@@ -166,7 +223,7 @@ export function createDomNode(node) {
     if (!(node.attrs && ("a11y-role" in node.attrs || "role" in node.attrs))) el.setAttribute("role", "switch");
   }
   for (const [k, v] of Object.entries(node.style_props || {})) {
-    el.style.setProperty(`--y-${cssVarSlug(k)}`, v);
+    el.style.setProperty(`--y-${cssVarSlug(k)}`, sanitizeCssVarValue(v));
   }
   for (const [k, v] of Object.entries(node.attrs || {})) {
     if (node.tag === "Layer" && (k === "x" || k === "y")) continue;
@@ -289,6 +346,7 @@ export function applyPatches(rootEl, patches) {
       }
     }
   }
+  syncFocusTraps(rootEl);
 }
 
 export function bindEvents(rootEl, onUserEvent) {
@@ -340,11 +398,29 @@ export function bindEvents(rootEl, onUserEvent) {
     });
   };
 
+  const handleFocusTrapTab = (domEvent) => {
+    if (domEvent.key !== "Tab") return;
+    const trap = domEvent.target?.closest?.("[data-yuai-focus-trap]");
+    if (!trap || !rootEl.contains(trap)) return;
+    const focusables = getFocusable(trap);
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (domEvent.shiftKey && domEvent.target === first) {
+      domEvent.preventDefault();
+      last.focus?.();
+    } else if (!domEvent.shiftKey && domEvent.target === last) {
+      domEvent.preventDefault();
+      first.focus?.();
+    }
+  };
+
   const listeners = [
     ["click", handle("click")],
     ["input", handle("input")],
     ["change", handle("change")],
     ["submit", handle("submit")],
+    ["keydown", handleFocusTrapTab],
     ["keydown", handle(["keydown", "key"])],
     ["focusin", handle("focus")],
     ["focusout", handle("blur")],
