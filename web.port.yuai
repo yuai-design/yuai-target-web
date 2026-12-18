@@ -1,7 +1,7 @@
 // Authentic HTML5 & CSS platform manifest for Yuai's Web output target (`web`).
 // Exposes real lowercase HTML5 elements directly under `web::*` with per-element
 // CSS style groups, typed CSS value schemas, HTML5 attributes, DOM events, and
-// portable `module std` adapters.
+// portable `module generic` adapters.
 
 port web {
   form: desktop
@@ -1081,7 +1081,7 @@ port web {
 // Portable `std` Adapters lowered directly onto native `web::*` HTML5 elements
 // =============================================================================
 
-module std {
+module generic {
   component Box {
     fun render {
       <web::div><slot /></web::div>

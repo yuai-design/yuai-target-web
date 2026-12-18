@@ -1,6 +1,6 @@
 {
-  "version": 11,
-  "entry": "std::Box",
+  "version": 13,
+  "entry": "generic::Box",
   "targets": [],
   "requires": {
     "tags": [
@@ -57228,7 +57228,7 @@
   "sources": [],
   "components": [
     {
-      "name": "std::Box",
+      "name": "generic::Box",
       "properties": [],
       "states": [],
       "derived": [],
@@ -57255,7 +57255,7 @@
       ]
     },
     {
-      "name": "std::Column",
+      "name": "generic::Column",
       "properties": [],
       "states": [],
       "derived": [],
@@ -57307,7 +57307,7 @@
       ]
     },
     {
-      "name": "std::Row",
+      "name": "generic::Row",
       "properties": [],
       "states": [],
       "derived": [],
@@ -57359,7 +57359,7 @@
       ]
     },
     {
-      "name": "std::Spacer",
+      "name": "generic::Spacer",
       "properties": [],
       "states": [],
       "derived": [],
@@ -57399,7 +57399,7 @@
       ]
     },
     {
-      "name": "std::Text",
+      "name": "generic::Text",
       "properties": [],
       "states": [],
       "derived": [],
@@ -57426,7 +57426,7 @@
       ]
     },
     {
-      "name": "std::Span",
+      "name": "generic::Span",
       "properties": [],
       "states": [],
       "derived": [],
@@ -57453,7 +57453,7 @@
       ]
     },
     {
-      "name": "std::Code",
+      "name": "generic::Code",
       "properties": [],
       "states": [],
       "derived": [],
@@ -57491,7 +57491,7 @@
       ]
     },
     {
-      "name": "std::Heading",
+      "name": "generic::Heading",
       "properties": [
         {
           "name": "level",
@@ -57675,7 +57675,7 @@
       ]
     },
     {
-      "name": "std::Link",
+      "name": "generic::Link",
       "properties": [
         {
           "name": "href",
@@ -57727,7 +57727,7 @@
       ]
     },
     {
-      "name": "std::Button",
+      "name": "generic::Button",
       "properties": [
         {
           "name": "label",
@@ -57821,7 +57821,7 @@
       ]
     },
     {
-      "name": "std::Input",
+      "name": "generic::Input",
       "properties": [
         {
           "name": "value",
@@ -57996,7 +57996,7 @@
       ]
     },
     {
-      "name": "std::Select",
+      "name": "generic::Select",
       "properties": [
         {
           "name": "value",
@@ -58102,7 +58102,7 @@
       ]
     },
     {
-      "name": "std::Option",
+      "name": "generic::Option",
       "properties": [
         {
           "name": "value",
@@ -58200,7 +58200,7 @@
       ]
     },
     {
-      "name": "std::Checkbox",
+      "name": "generic::Checkbox",
       "properties": [
         {
           "name": "checked",
@@ -58312,7 +58312,7 @@
       ]
     },
     {
-      "name": "std::Toggle",
+      "name": "generic::Toggle",
       "properties": [
         {
           "name": "checked",
@@ -58436,7 +58436,7 @@
       ]
     },
     {
-      "name": "std::Form",
+      "name": "generic::Form",
       "properties": [],
       "states": [],
       "derived": [],
@@ -58483,7 +58483,7 @@
       ]
     },
     {
-      "name": "std::List",
+      "name": "generic::List",
       "properties": [],
       "states": [],
       "derived": [],
@@ -58510,7 +58510,7 @@
       ]
     },
     {
-      "name": "std::Item",
+      "name": "generic::Item",
       "properties": [],
       "states": [],
       "derived": [],
@@ -58537,7 +58537,7 @@
       ]
     },
     {
-      "name": "std::Image",
+      "name": "generic::Image",
       "properties": [
         {
           "name": "src",
@@ -58598,7 +58598,7 @@
       ]
     },
     {
-      "name": "std::ScrollView",
+      "name": "generic::ScrollView",
       "properties": [],
       "states": [],
       "derived": [],
@@ -58644,7 +58644,7 @@
       ]
     },
     {
-      "name": "std::Dialog",
+      "name": "generic::Dialog",
       "properties": [
         {
           "name": "open",
